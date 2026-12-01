@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3 - 2026-12-01
+
+**Warning** : `settings.php` must define `AUTH_SIGNUP_LIFETIME` (see `settings-sample.php`).
+
+- FIX signup token expiry: use `AUTH_SIGNUP_LIFETIME` (4 hours) instead of the hardcoded 24 hours
+- FIX confirmation email: expiry delay now uses the `##URL_EXPIRY##` placeholder instead of a hardcoded "24h"
+- The 24 hours default is kept for lost-password tokens
+
 ## 2.2 - 2026-11-26
 
 - ADD theme illustration image upload in backoffice (add/edit)
