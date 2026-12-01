@@ -26,7 +26,9 @@ class NewUserModel extends Model
         $this->email = $user['email'];
         $this->website = !empty($user['website']) ? $user['website'] : NULL;
 
-        $token = parent::generateToken();
+        // L'inscription utilise la durée configurée, pas le défaut de 24 h
+        // conservé pour la réinitialisation de mot de passe.
+        $token = parent::generateToken(AUTH_SIGNUP_LIFETIME);
         $this->token = $token['token'];
         $this->tokenExpire = $token['expire'];
     }

@@ -18,6 +18,7 @@ $constants = [
     'DB_CHARSET'          => 'utf8',
     'DB_USER'             => '',
     'DB_PASSWORD'         => '',
+    'AUTH_SIGNUP_LIFETIME' => 4,
     'MAIL_PROVIDER'       => '',
     'MAIL_SMTP_HOST'      => '',
     'MAIL_SMTP_USERNAME'  => '',

@@ -94,7 +94,8 @@ class AuthFacade extends Facade
         $tokenHref = $container->get('router')->urlFor('confirmEmail') . "?username=$userModel->username&token=$userModel->token";
         $placeholder = [
             '##USERNAME##' => $userModel->username,
-            '##TOKEN##' => $host . $tokenHref
+            '##TOKEN##' => $host . $tokenHref,
+            '##URL_EXPIRY##' => AUTH_SIGNUP_LIFETIME
         ];
         $body = str_replace(array_keys($placeholder), array_values($placeholder), MAIL_NEWUSER_BODY);
 

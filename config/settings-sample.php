@@ -23,6 +23,7 @@ const DB_HOST = 'localhost';
 const DB_DBNAME = '';
 const DB_CHARSET = 'utf8';
 const DB_PORT = '3306';
+const AUTH_SIGNUP_LIFETIME = 4; // hours, used by the signup token and its email
 const DB_USER = '';
 const DB_PASSWORD = '';
 
@@ -36,6 +37,6 @@ const MAIL_SMTP_SECURITY = 'ssl'; //possible values : 'ssl' or 'tls'
 const MAIL_FROM = 'name@mail.com';
 const MAIL_FROM_NAME = 'MailName';
 const MAIL_NEWUSER_SUBJECT = 'Welcome to PluXml Nexus';
-const MAIL_NEWUSER_BODY = 'Hello ##USERNAME##. To complete your signup and be able to login to https://ressources.pluxml.org, please confirm your email address by clicking this link: ##TOKEN## The link will expire in 24h.';
+const MAIL_NEWUSER_BODY = 'Hello ##USERNAME##. To complete your signup and be able to login to https://ressources.pluxml.org, please confirm your email address by clicking this link: ##TOKEN## The link will expire in ##URL_EXPIRY## hours.';
 const MAIL_LOSTPASSWORD_SUBJECT = 'PluXml Nexus - Lost password';
 const MAIL_LOSTPASSWORD_BODY = 'Hello ##USERNAME##. Please use this link to change your password: ##URL_PASSWORD## This link will expire in ##URL_EXPIRY## hours.';

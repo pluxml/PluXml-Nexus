@@ -21,13 +21,12 @@ class Model
     }
 
     /**
-     *
+     * @param int $lifetime Token lifetime in hours (AUTH_SIGNUP_LIFETIME at signup)
      * @return array keys are 'token' and 'expire'
      */
-    public function generateToken()
+    public function generateToken(int $lifetime = 24)
     {
         $alphabet = "0123456789azertyuiopqsdfghjklmwxcvbnAZERTYUIOPQSDFGHJKLMWXCVBN";
-        $lifetime = 24; // hours
 
         $token['token'] = substr(str_shuffle(str_repeat($alphabet, self::TOKEN_LENGH)), 0, self::TOKEN_LENGH);
         $token['expire'] = date('Y-m-d H:i:s', mktime(date('H') + $lifetime, date('i'), date('s'), date('m'), date('d'), date('Y')));
